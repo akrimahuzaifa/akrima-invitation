@@ -1515,6 +1515,314 @@
         stroke: var(--champagne);
         fill: none;
       }
+
+      /* ============================================================
+   DHOLKI — "stage" themed event section
+   velvet drapes, marigold garland, fairy lights, playable dholaks
+   ============================================================ */
+      .event-section--stage {
+        padding: 186px calc(var(--pad) + 5%) 250px;
+        background: #f3e4cb;
+        overflow: hidden;
+        isolation: isolate;
+      }
+      .event-section--stage > :not(.stage):not(.stage-front) {
+        position: relative;
+        z-index: 2;
+      }
+      .stage,
+      .stage-front {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      .stage {
+        z-index: 0;
+        /* pleated ivory backdrop + warm spotlight in the middle */
+        background:
+          radial-gradient(
+            55% 38% at 50% 44%,
+            rgba(255, 249, 232, 0.95),
+            rgba(255, 249, 232, 0) 75%
+          ),
+          repeating-linear-gradient(
+            90deg,
+            #f2e2c6 0px,
+            #fbf3e3 6px,
+            #fffaf0 9px,
+            #ecdab9 15px,
+            #f2e2c6 18px
+          );
+      }
+      .stage-front {
+        z-index: 3;
+      }
+
+      .stage-floor {
+        position: absolute;
+        left: -12%;
+        right: -12%;
+        bottom: 0;
+        height: 21%;
+        transform: perspective(260px) rotateX(26deg);
+        transform-origin: bottom center;
+        background:
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='34'%3E%3Cg fill='%23ec9a2b'%3E%3Ccircle cx='9' cy='6.2' r='1.6'/%3E%3Ccircle cx='11' cy='8' r='1.6'/%3E%3Ccircle cx='10' cy='10.4' r='1.6'/%3E%3Ccircle cx='7.6' cy='10.4' r='1.6'/%3E%3Ccircle cx='6.9' cy='8' r='1.6'/%3E%3Ccircle cx='32' cy='21.2' r='1.4'/%3E%3Ccircle cx='33.8' cy='23' r='1.4'/%3E%3Ccircle cx='33' cy='25.2' r='1.4'/%3E%3Ccircle cx='30.8' cy='25.2' r='1.4'/%3E%3Ccircle cx='30.2' cy='23' r='1.4'/%3E%3C/g%3E%3Cg fill='%23c9561a'%3E%3Ccircle cx='9' cy='8.5' r='1'/%3E%3Ccircle cx='32' cy='23.4' r='.9'/%3E%3C/g%3E%3C/svg%3E")
+            0 0 / 46px 34px,
+          linear-gradient(180deg, #efdcbc, #f7ead3 40%, #ead2ad);
+        box-shadow:
+          inset 0 14px 18px -10px rgba(90, 50, 20, 0.3),
+          0 -1px 0 rgba(160, 110, 60, 0.25);
+      }
+
+      .stage-valance {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 176px;
+        filter: drop-shadow(0 6px 8px rgba(60, 10, 15, 0.25));
+      }
+      .stage-drape {
+        position: absolute;
+        top: 0;
+        height: 81%;
+        width: 21%;
+        filter: drop-shadow(0 4px 10px rgba(50, 8, 12, 0.35));
+      }
+      .stage-drape--left {
+        left: 0;
+      }
+      .stage-drape--right {
+        right: 0;
+        transform: scaleX(-1);
+      }
+
+      /* fairy-light strands */
+      .strand {
+        position: absolute;
+        top: 44px;
+        width: 8px;
+        margin-left: -4px;
+        background:
+          radial-gradient(
+              circle at center,
+              #fffbe6 0 1.2px,
+              #ffd27a 1.6px 2.2px,
+              rgba(255, 196, 96, 0.35) 2.8px,
+              transparent 4.2px
+            )
+            center top / 8px 19px repeat-y,
+          linear-gradient(rgba(201, 166, 107, 0.45), rgba(201, 166, 107, 0.45))
+            center / 1px 100% no-repeat;
+        filter: drop-shadow(0 0 3px rgba(255, 190, 90, 0.85));
+        animation: twinkle 2.6s ease-in-out infinite alternate;
+      }
+      @keyframes twinkle {
+        from {
+          opacity: 0.55;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      .stage-valance .bulb {
+        animation: twinkle 1.9s ease-in-out infinite alternate;
+      }
+
+      .stage-flowers {
+        position: absolute;
+        bottom: 11.5%;
+        width: 33%;
+        max-width: 160px;
+      }
+      .stage-flowers--left {
+        left: -2%;
+      }
+      .stage-flowers--right {
+        right: -2%;
+        transform: scaleX(-1);
+      }
+
+      /* playable dholaks */
+      .dholak {
+        position: absolute;
+        bottom: 3.5%;
+        width: 40%;
+        max-width: 188px;
+        padding: 0;
+        border: 0;
+        background: none;
+        pointer-events: auto;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+      }
+      .dholak--left {
+        left: 3%;
+        transform: rotate(-13deg);
+      }
+      .dholak--right {
+        right: 3%;
+        transform: scaleX(-1) rotate(-13deg);
+      }
+      .dholak svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        filter: drop-shadow(0 10px 8px rgba(60, 25, 10, 0.35));
+        transform-origin: 70% 60%;
+      }
+      .dholak.hit svg {
+        animation: dholakThump 0.28s var(--ease-lux);
+      }
+      @keyframes dholakThump {
+        30% {
+          transform: scale(1.07, 0.95) rotate(-2deg);
+        }
+        60% {
+          transform: scale(0.98, 1.03) rotate(1deg);
+        }
+      }
+      .dholak:focus-visible {
+        outline: 2px dashed var(--champagne);
+        outline-offset: 4px;
+        border-radius: 12px;
+      }
+
+      .tap-hint {
+        direction: ltr;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin: 30px auto 0;
+        font-family: var(--font-script);
+        font-size: 24px;
+        color: var(--burgundy);
+        transition: opacity 0.6s var(--ease-lux);
+      }
+      .tap-hint .arr {
+        font-family: var(--font-sans);
+        font-size: 15px;
+        color: var(--champagne);
+        animation: hintBob 1.6s ease-in-out infinite;
+      }
+      .tap-hint .arr:last-child {
+        animation-delay: 0.8s;
+      }
+      @keyframes hintBob {
+        50% {
+          transform: translateY(4px);
+        }
+      }
+      .tap-hint.played {
+        opacity: 0;
+      }
+      [dir="rtl"] .tap-hint span:not(.arr) {
+        direction: rtl;
+        font-family: var(--font-urdu);
+        font-size: 17px;
+        line-height: 2;
+      }
+
+      .petal-pop {
+        position: absolute;
+        width: 9px;
+        height: 9px;
+        border-radius: 50% 0 50% 50%;
+        background: radial-gradient(circle at 35% 35%, #ffc24a, #e8720f);
+        pointer-events: none;
+        animation: petalPop 1.1s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+      }
+      @keyframes petalPop {
+        0% {
+          transform: translate(0, 0) rotate(0) scale(0.6);
+          opacity: 1;
+        }
+        100% {
+          transform: translate(var(--dx), var(--dy)) rotate(var(--rot))
+            scale(1);
+          opacity: 0;
+        }
+      }
+
+      /* headline for the stage section */
+      .stage-byline {
+        font-family: var(--font-script);
+        font-size: 44px;
+        line-height: 1;
+        color: #a3162b;
+        margin: 0;
+        text-shadow: 0 2px 10px rgba(255, 240, 210, 0.9);
+      }
+      .stage-title {
+        margin: 8px 0 22px;
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: clamp(40px, 11.5vw, 50px);
+        line-height: 1;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        background: linear-gradient(180deg, #c3223a, #7a1020);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 2px 6px rgba(255, 236, 200, 0.9));
+      }
+      .stage-title span {
+        display: block;
+        margin-top: 4px;
+        font-size: 0.62em;
+        letter-spacing: 0.22em;
+      }
+      [dir="rtl"] .stage-byline,
+      [dir="rtl"] .stage-title {
+        font-family: var(--font-urdu);
+        letter-spacing: 0;
+        text-transform: none;
+      }
+      [dir="rtl"] .stage-byline {
+        font-size: 26px;
+        line-height: 2;
+      }
+      [dir="rtl"] .stage-title {
+        font-size: 46px;
+        line-height: 1.9;
+      }
+      .event-section--stage .event-meta .time {
+        color: #5a0f1b;
+      }
+
+      /* timeline items jump to their event */
+      .t-item {
+        display: block;
+        color: inherit;
+      }
+      .t-item:active .t-title,
+      .t-item:hover .t-title {
+        color: var(--burgundy);
+      }
+
+      @media (max-width: 380px) {
+        .event-section--stage {
+          padding-left: calc(var(--pad) + 2%);
+          padding-right: calc(var(--pad) + 2%);
+        }
+        .stage-drape {
+          width: 18%;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .strand,
+        .stage-valance .bulb,
+        .tap-hint .arr {
+          animation: none;
+        }
+        .petal-pop {
+          display: none;
+        }
+      }
     </style>
   </head>
   <body>
@@ -1770,6 +2078,7 @@
         <p class="rsvp-numbers reveal">0316-2804692, 0346-2665606</p>
         <div class="rsvp-actions reveal">
           <a
+            id="rsvpWhatsapp"
             class="btn-burgundy"
             href="https://wa.me/923162804692"
             target="_blank"
@@ -1836,6 +2145,7 @@
             // held at home — no map / address on purpose, the page is public
             id: "dholki",
             shape: "dholak",
+            theme: "stage",
             label: "Dholki",
             dateISO: "2026-12-30T20:00:00+05:00",
             dateLabelKey: "events.dholki.date",
@@ -1895,8 +2205,11 @@
           "events.button": "Save the Date",
           "events.caption": "Add this date to your calendar",
           "events.scratchHint": "Scratch to reveal",
+          "events.tapHint": "tap the dholaks",
           "events.dholki.eyebrow": "Dholki",
-          "events.dholki.title": "Dholki",
+          "events.dholki.title": "Dholki Night",
+          "events.dholki.byline": "Akrima&rsquo;s",
+          "events.dholki.stageTitle": "Dholki<span>Night</span>",
           "events.dholki.date": "Wednesday, 30th December, 2026",
           "events.dholki.time": "08:00 PM Onwards",
           "events.dholki.venueName": "Groom's Residence",
@@ -1948,6 +2261,8 @@
           "rsvp.title": "Awaiting to Welcome",
           "rsvp.contact": "Contact",
           "rsvp.whatsapp": "RSVP on WhatsApp",
+          "rsvp.message":
+            "Assalam-o-Alaikum! RSVP for Akrima's wedding events\n\nName: \nNumber of guests: \nAttending: Dholki / Nikkah & Baraat / Valima",
           "rsvp.host1": "Mrs. Abdul Ghaffar",
           "rsvp.host2": "Mr. &amp; Mrs. Abu Huraira",
           "rsvp.host3": "Mr. &amp; Mrs. Hassaan",
@@ -1969,8 +2284,11 @@
           "events.button": "تاریخ محفوظ کریں",
           "events.caption": "یہ تاریخ اپنے کیلنڈر میں شامل کریں",
           "events.scratchHint": "کھرچ کر تاریخ دیکھیں",
+          "events.tapHint": "ڈھولک بجائیں",
           "events.dholki.eyebrow": "ڈھولکی",
           "events.dholki.title": "ڈھولکی",
+          "events.dholki.byline": "عکرمہ کی",
+          "events.dholki.stageTitle": "ڈھولکی",
           "events.dholki.date": "بدھ، 30 دسمبر 2026",
           "events.dholki.time": "رات 08:00 بجے سے",
           "events.dholki.venueName": "دولہا کی رہائش گاہ",
@@ -2022,6 +2340,8 @@
           "rsvp.title": "منتظر ہیں",
           "rsvp.contact": "رابطہ",
           "rsvp.whatsapp": "واٹس ایپ پر آر ایس وی پی",
+          "rsvp.message":
+            "السلام علیکم! عکرمہ کی شادی کی تقریبات میں شرکت کا جواب\n\nنام: \nمہمانوں کی تعداد: \nشرکت: ڈھولکی / نکاح و بارات / ولیمہ",
           "rsvp.host1": "بیگم عبدالغفار",
           "rsvp.host2": "جناب و بیگم ابو ہریرہ",
           "rsvp.host3": "جناب و بیگم حسّان",
@@ -2056,14 +2376,199 @@
         return `<svg width="52" height="22" viewBox="0 0 120 50" class="line-art"><path d="M10 46V20l20-14 20 14v26M52 46V14l20-12 20 12v32M96 46V26l14-9v29" stroke-width="1.3"/></svg>`;
       }
 
+      /* ---------- Dholki stage scenery (pure SVG/CSS, no images) ---------- */
+      function stageMarkup() {
+        const r = (n) => Math.round(n * 10) / 10;
+        // point on a quadratic bezier
+        const qb = (p0, p1, p2, t) =>
+          (1 - t) * (1 - t) * p0 + 2 * t * (1 - t) * p1 + t * t * p2;
+
+        // --- valance: three velvet swags with marigold garland edges ---
+        const swags = [
+          [-12, 150, 78],
+          [250, 412, 78],
+          [108, 292, 92],
+        ];
+        let swagSVG = "";
+        let garland = "";
+        swags.forEach(([x0, x1, h]) => {
+          const xm = (x0 + x1) / 2;
+          swagSVG += `<path d="M${x0} 0 L${x1} 0 Q${xm} ${2 * h} ${x0} 0Z" fill="url(#velvetV)"/>`;
+          [0.45, 0.62, 0.8].forEach((k) => {
+            swagSVG += `<path d="M${x0 + 6} 2 Q${xm} ${r(2 * h * k)} ${x1 - 6} 2" fill="none" stroke="rgba(35,0,6,.4)" stroke-width="1.3"/>`;
+            swagSVG += `<path d="M${x0 + 8} 4 Q${xm} ${r(2 * h * k + 5)} ${x1 - 8} 4" fill="none" stroke="rgba(255,150,160,.18)" stroke-width="1"/>`;
+          });
+          for (let t = 0.03; t <= 0.97; t += 0.036) {
+            const x = qb(x0, xm, x1, t);
+            const y = qb(0, 2 * h, 0, t) + 3;
+            const g = Math.round(t * 100) % 3 === 0 ? "mg2" : "mg";
+            garland += `<circle cx="${r(x)}" cy="${r(y)}" r="5.6" fill="url(#${g})" stroke="rgba(170,70,0,.45)" stroke-width=".6"/>`;
+          }
+        });
+        // marigold strands hanging where the swags meet
+        [128, 272].forEach((x) => {
+          for (let i = 0; i < 8; i++) {
+            garland += `<circle cx="${x}" cy="${74 + i * 9}" r="4.6" fill="url(#${i % 2 ? "mg2" : "mg"})" stroke="rgba(170,70,0,.4)" stroke-width=".5"/>`;
+          }
+          garland += `<path d="M${x} 143 l-3 10 h6z" fill="#d6a645"/>`;
+        });
+
+        // --- string lights draped across the front ---
+        let lights = "";
+        [
+          [12, 160],
+          [30, 196],
+        ].forEach(([y0, ctrl], row) => {
+          lights += `<path d="M0 ${y0} Q200 ${ctrl} 400 ${y0}" fill="none" stroke="rgba(70,35,20,.35)" stroke-width=".8"/>`;
+          for (let i = 1; i < 18; i++) {
+            const t = i / 18;
+            const x = qb(0, 200, 400, t);
+            const y = qb(y0, ctrl, y0, t) + 3;
+            const d = ((i * 7 + row * 3) % 10) / 5;
+            lights += `<g class="bulb" style="animation-delay:-${d}s"><circle cx="${r(x)}" cy="${r(y)}" r="5" fill="#ffe7a8" opacity=".55" filter="url(#glow)"/><circle cx="${r(x)}" cy="${r(y)}" r="2.1" fill="#fffbea"/></g>`;
+          }
+        });
+
+        const valance = `
+<svg class="stage-valance" viewBox="0 0 400 176" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="velvetV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3f0610"/><stop offset=".4" stop-color="#8a1224"/>
+      <stop offset=".75" stop-color="#b81d33"/><stop offset="1" stop-color="#6a0b18"/>
+    </linearGradient>
+    <radialGradient id="mg" cx=".4" cy=".35" r=".7">
+      <stop offset="0" stop-color="#ffd36b"/><stop offset=".55" stop-color="#f59a1c"/><stop offset="1" stop-color="#d0580a"/>
+    </radialGradient>
+    <radialGradient id="mg2" cx=".4" cy=".35" r=".7">
+      <stop offset="0" stop-color="#ffe691"/><stop offset=".55" stop-color="#f7b625"/><stop offset="1" stop-color="#df7a0c"/>
+    </radialGradient>
+    <filter id="glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="2.4"/></filter>
+  </defs>
+  <rect x="0" y="0" width="400" height="9" fill="#33050d"/>
+  ${swagSVG}${garland}${lights}
+</svg>`;
+
+        // --- side drapes, gathered by a gold tie-back ---
+        const folds = [16, 38, 60, 82]
+          .map(
+            (x) =>
+              `<path d="M${x} 0 C${x} 200 ${r(40 + (x - 40) * 0.5)} 380 40 470 C${r(40 + (x - 40) * 0.4)} 600 ${x} 800 ${x + 6} 1000" fill="none" stroke="rgba(30,0,6,.28)" stroke-width="1.4"/>`,
+          )
+          .join("");
+        const drape = (side) => `
+<svg class="stage-drape stage-drape--${side}" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="velvetH-${side}" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4a0711"/><stop offset=".12" stop-color="#8b1325"/>
+      <stop offset=".22" stop-color="#c0233a"/><stop offset=".31" stop-color="#7a0f1f"/>
+      <stop offset=".43" stop-color="#b41d33"/><stop offset=".53" stop-color="#d02a42"/>
+      <stop offset=".62" stop-color="#8a1224"/><stop offset=".74" stop-color="#b71f35"/>
+      <stop offset=".85" stop-color="#6f0d1b"/><stop offset=".94" stop-color="#a8192e"/>
+      <stop offset="1" stop-color="#5a0915"/>
+    </linearGradient>
+    <linearGradient id="drapeShade-${side}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a0004" stop-opacity=".45"/><stop offset=".2" stop-color="#1a0004" stop-opacity="0"/>
+      <stop offset=".85" stop-color="#1a0004" stop-opacity="0"/><stop offset="1" stop-color="#1a0004" stop-opacity=".35"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 0H100C97 190 80 370 40 470C72 570 92 790 100 1000H0Z" fill="url(#velvetH-${side})"/>
+  <path d="M0 0H100C97 190 80 370 40 470C72 570 92 790 100 1000H0Z" fill="url(#drapeShade-${side})"/>
+  ${folds}
+  <path d="M4 470C20 458 52 456 62 468C52 482 20 484 4 470Z" fill="none" stroke="#d9aa4a" stroke-width="4"/>
+  <path d="M56 472l5 40M60 472l7 36" stroke="#c9973a" stroke-width="2.4" stroke-linecap="round"/>
+  <ellipse cx="64" cy="516" rx="4" ry="7" fill="#d9aa4a"/>
+</svg>`;
+
+        // --- fairy-light strands ---
+        const strands = [
+          [4, 330],
+          [9.5, 420],
+          [15, 290],
+          [25, 60],
+          [31, 36],
+          [69, 36],
+          [75, 60],
+          [85, 290],
+          [90.5, 420],
+          [96, 330],
+        ]
+          .map(
+            ([x, h], i) =>
+              `<span class="strand" style="left:${x}%;height:${h}px;animation-delay:-${(i * 0.37) % 2.6}s"></span>`,
+          )
+          .join("");
+
+        // --- flower clusters (marigolds + white roses + leaves) ---
+        const marigold = (x, y, s) =>
+          `<g transform="translate(${x} ${y}) scale(${s})"><circle r="12" fill="#e2700d"/><circle r="12" fill="none" stroke="#f7a21f" stroke-width="3" stroke-dasharray="2.4 2"/><circle r="8.5" fill="#f59a1c"/><circle r="8.5" fill="none" stroke="#ffc24a" stroke-width="2.4" stroke-dasharray="2 1.8"/><circle r="4.5" fill="#ffb93a"/></g>`;
+        const rose = (x, y, s) =>
+          `<g transform="translate(${x} ${y}) scale(${s})"><circle r="13" fill="#f6eedd"/><path d="M-9 2C-9-8 7-10 9-1C10 7-1 10-5 5C-8 0-2-5 3-3C6-1 4 4 0 3" fill="none" stroke="#d6c39b" stroke-width="1.4"/><circle r="13" fill="none" stroke="#e2d4b4" stroke-width="1"/></g>`;
+        const leaf = (x, y, a) =>
+          `<ellipse cx="${x}" cy="${y}" rx="15" ry="5.5" fill="#4f7a3a" transform="rotate(${a} ${x} ${y})"/>`;
+        const flowers = (side) => `
+<svg class="stage-flowers stage-flowers--${side}" viewBox="0 0 130 100" aria-hidden="true">
+  ${leaf(30, 40, -50)}${leaf(70, 30, -110)}${leaf(100, 58, -20)}${leaf(16, 70, 20)}${leaf(54, 20, -80)}
+  ${rose(28, 62, 1.1)}${marigold(56, 44, 1)}${rose(84, 72, 1)}${marigold(22, 90, 0.95)}${marigold(60, 82, 1.15)}${marigold(100, 92, 0.9)}
+</svg>`;
+
+        // --- dholak (side view, front head facing the centre) ---
+        const ropes = Array.from({ length: 9 }, (_, i) => {
+          const x = 30 + i * 11.4;
+          return `${r(x)},${i % 2 ? 87 : 13}`;
+        }).join(" ");
+        const dholak = (side) => `
+<svg viewBox="0 0 152 100" aria-hidden="true">
+  <defs>
+    <linearGradient id="wood-${side}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b1d12"/><stop offset=".28" stop-color="#6e3b22"/>
+      <stop offset=".5" stop-color="#83492a"/><stop offset=".78" stop-color="#4d2717"/>
+      <stop offset="1" stop-color="#2a130b"/>
+    </linearGradient>
+    <radialGradient id="skin-${side}" cx=".45" cy=".4" r=".7">
+      <stop offset="0" stop-color="#e0475b"/><stop offset="1" stop-color="#a11a2e"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="24" cy="50" rx="12" ry="40" fill="#8f1a2a" stroke="#c9973a" stroke-width="3"/>
+  <path d="M24 10Q76 -1 128 10L128 90Q76 101 24 90Z" fill="url(#wood-${side})"/>
+  <path d="M30 15Q76 6 122 15" fill="none" stroke="rgba(255,215,170,.28)" stroke-width="2"/>
+  <polyline points="${ropes}" fill="none" stroke="#e0bb62" stroke-width="1.7" stroke-linejoin="round"/>
+  <ellipse cx="128" cy="50" rx="15" ry="41" fill="url(#skin-${side})" stroke="#d4a23c" stroke-width="3.6"/>
+  <ellipse cx="128" cy="50" rx="10.5" ry="32" fill="none" stroke="rgba(255,225,190,.22)" stroke-width="1.2"/>
+  <ellipse cx="129" cy="50" rx="4.5" ry="12" fill="#3a120d" opacity=".85"/>
+</svg>`;
+
+        return {
+          back: `<div class="stage" aria-hidden="true">
+            <div class="stage-floor"></div>
+            ${drape("left")}${drape("right")}
+            ${strands}
+            ${valance}
+          </div>`,
+          front: `<div class="stage-front">
+            ${flowers("left")}${flowers("right")}
+            <button class="dholak dholak--left" data-beat="dha" aria-label="Play the dholak">${dholak("l")}</button>
+            <button class="dholak dholak--right" data-beat="ta" aria-label="Play the dholak">${dholak("r")}</button>
+          </div>`,
+        };
+      }
+
       /* ---------- build event sections ---------- */
       const eventsRoot = document.getElementById("eventsRoot");
       CONFIG.events.forEach((ev, idx) => {
         const section = document.createElement("section");
-        section.className = "event-section";
+        const isStage = ev.theme === "stage";
+        const stage = isStage ? stageMarkup() : null;
+        section.className = "event-section" + (isStage ? " event-section--stage" : "");
+        section.id = "event-" + ev.id;
         section.innerHTML = `
-    <p class="eyebrow reveal" data-i18n="events.${ev.id}.eyebrow"></p>
-    <h2 class="event-kicker reveal reveal-delay-1" data-i18n="events.saveTheDate">Save the Date</h2>
+    ${isStage ? stage.back : ""}
+    ${
+      isStage
+        ? `<p class="stage-byline reveal" data-i18n="events.${ev.id}.byline"></p>
+    <h2 class="stage-title reveal reveal-delay-1" data-i18n="events.${ev.id}.stageTitle"></h2>`
+        : `<p class="eyebrow reveal" data-i18n="events.${ev.id}.eyebrow"></p>
+    <h2 class="event-kicker reveal reveal-delay-1" data-i18n="events.saveTheDate">Save the Date</h2>`
+    }
 
     <div class="scratch-wrap reveal reveal-delay-2" data-event="${ev.id}">
       <div class="scratch-date">
@@ -2092,8 +2597,99 @@
     </div>`
         : ""
     }
+    ${
+      isStage
+        ? `<p class="tap-hint reveal reveal-delay-3"><svg class="arr" width="18" height="16" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M16 2C11 3 6 6 3 13M3 13l-.6-5M3 13l4.6-2"/></svg><span data-i18n="events.tapHint">tap the dholaks</span><svg class="arr" width="18" height="16" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M2 2c5 1 10 4 13 11M15 13l.6-5M15 13l-4.6-2"/></svg></p>`
+        : ""
+    }
+    ${isStage ? stage.front : ""}
   `;
         eventsRoot.appendChild(section);
+      });
+
+      /* ---------- playable dholaks (sound is synthesised, no audio files) ---------- */
+      let drumCtx = null;
+      function playBeat(kind) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        drumCtx = drumCtx || new AC();
+        if (drumCtx.state === "suspended") drumCtx.resume();
+        const ctx = drumCtx;
+        const t = ctx.currentTime;
+        const out = ctx.createGain();
+        out.gain.value = 0.85;
+        out.connect(ctx.destination);
+
+        // tonal body of the stroke — bass "dha" bends down, treble "ta" is short and bright
+        const bass = kind === "dha";
+        const osc = ctx.createOscillator();
+        const og = ctx.createGain();
+        osc.type = bass ? "sine" : "triangle";
+        osc.frequency.setValueAtTime(bass ? 165 : 540, t);
+        osc.frequency.exponentialRampToValueAtTime(bass ? 62 : 360, t + (bass ? 0.32 : 0.11));
+        og.gain.setValueAtTime(0.0001, t);
+        og.gain.exponentialRampToValueAtTime(bass ? 1 : 0.55, t + 0.004);
+        og.gain.exponentialRampToValueAtTime(0.0001, t + (bass ? 0.62 : 0.22));
+        osc.connect(og).connect(out);
+        osc.start(t);
+        osc.stop(t + 0.7);
+
+        // the slap of the palm on the skin — a short filtered noise burst
+        const len = Math.floor(ctx.sampleRate * 0.07);
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+        const noise = ctx.createBufferSource();
+        noise.buffer = buf;
+        const bp = ctx.createBiquadFilter();
+        bp.type = "bandpass";
+        bp.frequency.value = bass ? 900 : 2800;
+        bp.Q.value = 0.9;
+        const ng = ctx.createGain();
+        ng.gain.value = bass ? 0.35 : 0.6;
+        noise.connect(bp).connect(ng).connect(out);
+        noise.start(t);
+      }
+
+      function popPetals(btn) {
+        const host = btn.closest(".stage-front");
+        const hostRect = host.getBoundingClientRect();
+        const r = btn.getBoundingClientRect();
+        const left = btn.classList.contains("dholak--left");
+        // roughly where the front drum-head sits
+        const ox = r.left - hostRect.left + r.width * (left ? 0.8 : 0.2);
+        const oy = r.top - hostRect.top + r.height * 0.3;
+        for (let i = 0; i < 6; i++) {
+          const p = document.createElement("span");
+          p.className = "petal-pop";
+          p.style.left = ox + "px";
+          p.style.top = oy + "px";
+          const spread = (Math.random() * 70 + 20) * (left ? 1 : -1);
+          p.style.setProperty("--dx", spread + "px");
+          p.style.setProperty("--dy", -(Math.random() * 90 + 50) + "px");
+          p.style.setProperty("--rot", Math.random() * 360 + "deg");
+          host.appendChild(p);
+          setTimeout(() => p.remove(), 1200);
+        }
+      }
+
+      document.addEventListener("pointerdown", (e) => {
+        const btn = e.target.closest(".dholak");
+        if (!btn) return;
+        playBeat(btn.dataset.beat);
+        btn.classList.remove("hit");
+        void btn.offsetWidth; // restart the thump animation
+        btn.classList.add("hit");
+        popPetals(btn);
+        document.querySelectorAll(".tap-hint").forEach((h) => h.classList.add("played"));
+      });
+      // keyboard players
+      document.addEventListener("keydown", (e) => {
+        const btn = e.target.closest && e.target.closest(".dholak");
+        if (btn && (e.key === "Enter" || e.key === " ")) {
+          e.preventDefault();
+          btn.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+        }
       });
 
       /* ---------- scratch-to-reveal ---------- */
@@ -2327,7 +2923,7 @@
         root.innerHTML = order
           .map((id) => {
             const ev = CONFIG.events.find((e) => e.id === id);
-            return `<div class="t-item reveal">
+            return `<a class="t-item reveal" href="#event-${id}">
       <span class="t-dot"></span>
       <div class="t-title" data-i18n="events.${id}.title"></div>
       <div class="t-date"><span data-i18n="events.${id}.date"></span> · <span data-i18n="events.${id}.time"></span></div>
@@ -2335,7 +2931,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12Z"/><circle cx="12" cy="9" r="2.2"/></svg>
         <span data-i18n="events.${id}.venueName"></span>
       </div>
-    </div>`;
+    </a>`;
           })
           .join("");
       }
@@ -2380,17 +2976,51 @@
           .querySelectorAll(".venue-dots button")
           .forEach((b, i) => b.classList.toggle("active", i === venueIndex));
       }
-      document.addEventListener("click", (e) => {
-        const dot = e.target.closest(".venue-dots button");
-        if (dot) {
-          venueIndex = parseInt(dot.dataset.i);
-          updateVenueSlide();
-        }
-      });
       let venueAutoplay = setInterval(() => {
         venueIndex = (venueIndex + 1) % CONFIG.events.length;
         updateVenueSlide();
       }, 5500);
+      // once a guest takes control of the slider, stop moving it under their thumb
+      function stopVenueAutoplay() {
+        clearInterval(venueAutoplay);
+      }
+      function goVenue(i) {
+        const n = CONFIG.events.length;
+        venueIndex = (i + n) % n;
+        stopVenueAutoplay();
+        updateVenueSlide();
+      }
+      document.addEventListener("click", (e) => {
+        const dot = e.target.closest(".venue-dots button");
+        if (dot) goVenue(parseInt(dot.dataset.i));
+      });
+      (function initVenueSwipe() {
+        const slider = document.querySelector(".venue-slider");
+        let x0 = null,
+          y0 = null;
+        slider.addEventListener(
+          "touchstart",
+          (e) => {
+            x0 = e.touches[0].clientX;
+            y0 = e.touches[0].clientY;
+          },
+          { passive: true },
+        );
+        slider.addEventListener(
+          "touchend",
+          (e) => {
+            if (x0 === null) return;
+            const dx = e.changedTouches[0].clientX - x0;
+            const dy = e.changedTouches[0].clientY - y0;
+            x0 = null;
+            if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+            // swiping toward the reading direction's start reveals the next card
+            const forward = currentLang === "ur" ? dx > 0 : dx < 0;
+            goVenue(venueIndex + (forward ? 1 : -1));
+          },
+          { passive: true },
+        );
+      })();
 
       /* ---------- language switching ---------- */
       function applyTranslations() {
@@ -2403,6 +3033,10 @@
         document.documentElement.dir = dict.dir;
         document.getElementById("langLabel").textContent =
           currentLang === "en" ? "اردو" : "English";
+        // RSVP opens WhatsApp with a ready-to-fill reply in the guest's language
+        document.getElementById("rsvpWhatsapp").href =
+          "https://wa.me/923162804692?text=" +
+          encodeURIComponent(dict["rsvp.message"]);
         updateVenueSlide();
       }
       document.getElementById("langToggle").addEventListener("click", () => {
@@ -2417,6 +3051,8 @@
       audio.volume = 0.5;
       // Replace the line below with a hosted instrumental track of your choice, e.g. audio.src = "music/nikkah-theme.mp3";
       let musicOn = false;
+      // no track configured → hide the button rather than show a control that does nothing
+      if (!audio.src) document.getElementById("musicToggle").style.display = "none";
       document.getElementById("musicToggle").addEventListener("click", () => {
         musicOn = !musicOn;
         document
