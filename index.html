@@ -2080,7 +2080,7 @@
           <a
             id="rsvpWhatsapp"
             class="btn-burgundy"
-            href="https://wa.me/923162804692"
+            href="https://wa.me/923162804692?text=Hi"
             target="_blank"
             rel="noopener"
           >
@@ -2261,8 +2261,6 @@
           "rsvp.title": "Awaiting to Welcome",
           "rsvp.contact": "Contact",
           "rsvp.whatsapp": "RSVP on WhatsApp",
-          "rsvp.message":
-            "Assalam-o-Alaikum! RSVP for Akrima's wedding events\n\nName: \nNumber of guests: \nAttending: Dholki / Nikkah & Baraat / Valima",
           "rsvp.host1": "Mrs. Abdul Ghaffar",
           "rsvp.host2": "Mr. &amp; Mrs. Abu Huraira",
           "rsvp.host3": "Mr. &amp; Mrs. Hassaan",
@@ -2340,8 +2338,6 @@
           "rsvp.title": "منتظر ہیں",
           "rsvp.contact": "رابطہ",
           "rsvp.whatsapp": "واٹس ایپ پر آر ایس وی پی",
-          "rsvp.message":
-            "السلام علیکم! عکرمہ کی شادی کی تقریبات میں شرکت کا جواب\n\nنام: \nمہمانوں کی تعداد: \nشرکت: ڈھولکی / نکاح و بارات / ولیمہ",
           "rsvp.host1": "بیگم عبدالغفار",
           "rsvp.host2": "جناب و بیگم ابو ہریرہ",
           "rsvp.host3": "جناب و بیگم حسّان",
@@ -3031,10 +3027,6 @@
         document.documentElement.dir = dict.dir;
         document.getElementById("langLabel").textContent =
           currentLang === "en" ? "اردو" : "English";
-        // RSVP opens WhatsApp with a ready-to-fill reply in the guest's language
-        document.getElementById("rsvpWhatsapp").href =
-          "https://wa.me/923162804692?text=" +
-          encodeURIComponent(dict["rsvp.message"]);
         updateVenueSlide();
       }
       document.getElementById("langToggle").addEventListener("click", () => {
