@@ -2855,8 +2855,6 @@
         );
       }
       function downloadICS(ev) {
-        const start = new Date(ev.dateISO);
-        const end = new Date(start.getTime() + 3 * 60 * 60 * 1000);
         const title = I18N.en[ev.icsSummaryKey] || "Wedding Event";
         const venue = [I18N.en[ev.venueNameKey], I18N.en[ev.addressKey]]
           .filter(Boolean)
@@ -2869,8 +2867,8 @@
           "BEGIN:VEVENT",
           "UID:" + ev.id + "-akrima@wedding",
           "DTSTAMP:" + toICSDate(new Date().toISOString()),
+          // no DTEND: a start-only event, the page gives no end time
           "DTSTART:" + toICSDate(ev.dateISO),
-          "DTEND:" + toICSDate(end.toISOString()),
           "SUMMARY:" + title + " — Akrima & Daughter of Sultan Ahmed Siddiqui",
           "LOCATION:" + venue,
           "DESCRIPTION:Join us to celebrate!",
