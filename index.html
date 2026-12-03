@@ -2841,8 +2841,8 @@
       function pad(n) {
         return n.toString().padStart(2, "0");
       }
-      function toICSDate(iso) {
-        const d = new Date(iso);
+      function toICSDate(ms, floating) {
+        const d = new Date(ms);
         return (
           d.getUTCFullYear() +
           pad(d.getUTCMonth() + 1) +
@@ -2851,12 +2851,17 @@
           pad(d.getUTCHours()) +
           pad(d.getUTCMinutes()) +
           pad(d.getUTCSeconds()) +
-          "Z"
+          (floating ? "" : "Z")
         );
       }
+      // floating time (no Z): calendars show the venue's wall-clock time printed on the page,
+      // instead of converting it to the guest's phone time zone
+      function toVenueTime(iso, addMs) {
+        const off = iso.slice(19); // e.g. "+05:00"
+        const offMs = (off[0] === "-" ? -1 : 1) * (parseInt(off.slice(1, 3), 10) * 60 + parseInt(off.slice(4, 6), 10)) * 60000;
+        return toICSDate(new Date(iso).getTime() + offMs + addMs, true);
+      }
       function downloadICS(ev) {
-        const start = new Date(ev.dateISO);
-        const end = new Date(start.getTime() + 3 * 60 * 60 * 1000);
         const title = I18N.en[ev.icsSummaryKey] || "Wedding Event";
         const venue = [I18N.en[ev.venueNameKey], I18N.en[ev.addressKey]]
           .filter(Boolean)
@@ -2868,9 +2873,9 @@
           "CALSCALE:GREGORIAN",
           "BEGIN:VEVENT",
           "UID:" + ev.id + "-akrima@wedding",
-          "DTSTAMP:" + toICSDate(new Date().toISOString()),
-          "DTSTART:" + toICSDate(ev.dateISO),
-          "DTEND:" + toICSDate(end.toISOString()),
+          "DTSTAMP:" + toICSDate(Date.now()),
+          "DTSTART:" + toVenueTime(ev.dateISO, 0),
+          "DTEND:" + toVenueTime(ev.dateISO, 3 * 60 * 60 * 1000),
           "SUMMARY:" + title + " — Akrima & Daughter of Sultan Ahmed Siddiqui",
           "LOCATION:" + venue,
           "DESCRIPTION:Join us to celebrate!",
